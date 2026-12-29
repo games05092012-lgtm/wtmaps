@@ -133,7 +133,7 @@
 
   <div class="wrap" id="listScreen">
     <h1>🗺️ Карты War Thunder</h1>
-    <div class="sub">16 карт · Просмотр и скачивание JPG</div>
+    <div class="sub">19 карт · Просмотр и скачивание JPG</div>
 
     <label class="search-label" for="searchInput">Поиск карты</label>
     <div class="search-box"><input type="text" id="searchInput" placeholder="Введите название карты..." autofocus></div>
@@ -202,7 +202,6 @@
   ];
   const EXT = 'jpg';
 
-  // ✅ ИСПРАВЛЕНО: убрана лишняя }; и measurementId (требует Analytics SDK)
   const firebaseConfig = {
     apiKey: "AIzaSyAbz5T-ANrG4K7529XJgXZ-YLwf2omXToE",
     authDomain: "wtmaps-359cb.firebaseapp.com",
@@ -233,6 +232,9 @@
     { id:14, name:"Европейская провинция",        tag:"Танки/Авиа" },
     { id:15, name:"Финляндия",                    tag:"Танки" },
     { id:16, name:"Джунгли",                      tag:"Танки/Авиа" },
+    { id:17, name:"Битва за Гюрьгенвальд",                     tag:"Танки/Авиа" },
+    { id:18, name:"Пепельная река",                     tag:"Танки" },
+    { id:19, name:"Карелия",                     tag:"Танки/Авиа" },
   ];
 
   const slug = s => s.toLowerCase().replace(/[^a-zа-я0-9]+/gi,'_').replace(/^_|_$/g,'');
