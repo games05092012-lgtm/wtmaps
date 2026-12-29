@@ -9,54 +9,63 @@
   body{font-family:'Segoe UI',Tahoma,sans-serif;background:#1a1a2e;color:#eee;min-height:100vh}
   .wrap{max-width:760px;margin:0 auto;padding:20px}
   h1{text-align:center;color:#ff6b35;font-size:1.7em;margin-bottom:4px}
-  .sub{text-align:center;color:#777;font-size:13px;margin-bottom:18px}
-  .search-box{position:relative;margin-bottom:18px}
+  .sub{text-align:center;color:#b8c5d9;font-size:13px;margin-bottom:18px}
+  .search-box{position:relative;margin-bottom:8px}
   .search-box input{width:100%;padding:14px 18px 14px 46px;border:2px solid #333;border-radius:12px;background:#16213e;color:#fff;font-size:16px}
   .search-box input:focus{outline:none;border-color:#ff6b35}
   .search-box::before{content:'🔍';position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:18px}
+  .search-label{font-size:12px;color:#b8c5d9;margin-bottom:6px;display:block}
+  .results-info{text-align:center;color:#b8c5d9;font-size:13px;margin-bottom:12px;min-height:18px}
   .results{display:flex;flex-direction:column;gap:8px}
-  .map-card{background:#16213e;border:1px solid #333;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:14px}
-  .map-card:hover{border-color:#ff6b35;background:#1a2745;transform:translateX(4px)}
+  .map-card{background:#16213e;border:1px solid #333;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+  .map-card:hover,.map-card:focus-visible{border-color:#ff6b35;background:#1a2745;transform:translateX(4px)}
+  .map-card:focus-visible{outline:2px solid #ff6b35;outline-offset:2px}
   .thumb{width:72px;height:54px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#0f3460;position:relative}
   .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .map-info{flex:1;min-width:0}
-  .map-name{font-size:15px}
-  .map-meta{font-size:12px;color:#8aa;margin-top:3px;display:flex;gap:12px;flex-wrap:wrap}
+  .map-name{font-size:15px;overflow-wrap:anywhere}
+  .map-meta{font-size:12px;color:#b8c5d9;margin-top:3px;display:flex;gap:12px;flex-wrap:wrap}
   .map-meta span{white-space:nowrap}
-  .map-tag{margin-left:auto;font-size:11px;color:#9ab;background:#0f3460;padding:3px 9px;border-radius:5px;white-space:nowrap;align-self:flex-start}
-  .no-results{text-align:center;color:#666;padding:30px;font-style:italic}
-  .info-bar{text-align:center;color:#888;font-size:13px;margin-top:15px}
+  .map-tag{font-size:11px;color:#9ab;background:#0f3460;padding:3px 9px;border-radius:5px;white-space:nowrap;align-self:flex-start}
+  .no-results{text-align:center;color:#b8c5d9;padding:30px;font-style:italic}
+  .show-all-btn{display:block;margin:12px auto 0;background:#0f3460;color:#cde;border:1px solid #2a4a7a;border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer}
+  .show-all-btn:hover{border-color:#ff6b35;color:#fff}
+  .info-bar{text-align:center;color:#b8c5d9;font-size:13px;margin-top:15px}
   mark{background:#ff6b35;color:#fff;border-radius:2px;padding:0 2px}
 
   #viewer{position:fixed;inset:0;background:#11151f;display:none;flex-direction:column;z-index:50}
   #viewer.open{display:flex}
   .v-top{display:flex;align-items:center;gap:12px;padding:14px 20px;background:#16213e;border-bottom:1px solid #333;flex-wrap:wrap}
-  .v-top .map-num{width:34px;height:34px;font-size:15px}
-  .v-top h2{font-size:1.2em}
+  .v-top h2{font-size:1.2em;flex:1;min-width:0;overflow-wrap:anywhere}
   .v-top .map-tag{margin-left:0}
-  .v-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+  .v-actions{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .social-mini{display:flex;gap:8px;margin-right:6px}
   .social-mini a{font-size:18px;text-decoration:none;opacity:.85;transition:.2s}
   .social-mini a:hover{opacity:1;transform:scale(1.15)}
-  .btn{border:none;border-radius:8px;padding:10px 16px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn{border:none;border-radius:8px;padding:10px 16px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
   .btn-dl{background:#4ecca3;color:#08241c;font-weight:bold}
+  .btn-ghost{background:#0f3460;color:#cde}
   .btn-back{background:#0f3460;color:#cde}
-  .v-body{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:20px;gap:24px}
+  .btn:focus-visible{outline:2px solid #ff6b35;outline-offset:2px}
+  .v-body{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:20px;gap:20px}
   .v-body .img-wrap{width:100%;display:flex;justify-content:center}
   .v-body .img-wrap img{max-width:100%;max-height:450px;width:auto;height:auto;border-radius:10px;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.5);cursor:zoom-in;transition:transform .2s}
   .v-body .img-wrap img:hover{transform:scale(1.01)}
-  .img-hint{text-align:center;color:#667;font-size:12px;margin-top:-14px}
-  .v-empty{color:#666;text-align:center;margin:auto;font-size:15px;line-height:1.7}
+  .img-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .img-hint{text-align:center;color:#b8c5d9;font-size:12px}
+  .v-empty{color:#b8c5d9;text-align:center;margin:auto;font-size:15px;line-height:1.7}
 
-  .vote-row{display:flex;gap:12px;align-items:center}
+  .vote-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
   .vote-btn{background:#16213e;border:1px solid #333;border-radius:10px;padding:8px 16px;font-size:15px;cursor:pointer;color:#cde;transition:.2s;display:flex;align-items:center;gap:6px}
   .vote-btn:hover{border-color:#ff6b35}
+  .vote-btn:focus-visible{outline:2px solid #ff6b35;outline-offset:2px}
   .vote-btn.up.active{background:#1a3a2e;border-color:#4ecca3;color:#4ecca3}
   .vote-btn.down.active{background:#3a1a1a;border-color:#e74c3c;color:#e74c3c}
-  .vote-score{color:#8aa;font-size:13px}
+  .vote-score{color:#b8c5d9;font-size:13px}
 
   .comments{width:100%;max-width:680px;background:#16213e;border:1px solid #333;border-radius:12px;padding:16px 18px}
-  .comments h3{font-size:15px;margin-bottom:12px;color:#ff6b35;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .comments h3{font-size:15px;margin-bottom:4px;color:#ff6b35;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .comments .c-hint{font-size:12px;color:#b8c5d9;margin-bottom:12px}
   .comments h3 .mod-tools{display:flex;gap:8px;flex-wrap:wrap}
   .mod-btn{background:#3a1a1a;color:#e74c3c;border:1px solid #e74c3c;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;transition:.2s}
   .mod-btn:hover{background:#e74c3c;color:#fff}
@@ -65,19 +74,26 @@
   .c-body{flex:1;min-width:0}
   .c-head{display:flex;gap:8px;align-items:baseline;font-size:13px}
   .c-author{color:#4ecca3;font-weight:bold}
-  .c-date{color:#667;font-size:11px;margin-left:auto}
+  .c-date{color:#b8c5d9;font-size:11px;margin-left:auto}
   .c-text{margin-top:4px;font-size:14px;color:#cdd;line-height:1.5;word-break:break-word}
   .c-del{background:none;border:none;color:#e74c3c;cursor:pointer;font-size:16px;padding:4px 8px;opacity:.6;transition:.2s;flex-shrink:0}
   .c-del:hover{opacity:1;transform:scale(1.2)}
-  .c-empty{color:#667;font-size:13px;font-style:italic;padding:8px 0}
+  .c-empty{color:#b8c5d9;font-size:13px;font-style:italic;padding:8px 0}
   .c-form{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .c-form label{font-size:12px;color:#b8c5d9}
   .c-form input,.c-form textarea{background:#0f1a30;border:1px solid #333;border-radius:8px;padding:10px 12px;color:#fff;font-size:14px;font-family:inherit;resize:vertical}
   .c-form input:focus,.c-form textarea:focus{outline:none;border-color:#ff6b35}
   .c-form button{align-self:flex-start;background:#ff6b35;color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:14px;cursor:pointer}
   .c-form button:hover{filter:brightness(1.1)}
 
+  .community{width:100%;max-width:680px;background:#16213e;border:1px solid #333;border-radius:12px;padding:16px 18px;margin-top:8px}
+  .community h4{font-size:14px;color:#ff6b35;margin-bottom:10px}
+  .community .socials-row{display:flex;gap:10px;flex-wrap:wrap}
+  .community .socials-row a{display:flex;align-items:center;gap:6px;background:#0f3460;border:1px solid #2a4a7a;border-radius:8px;padding:8px 12px;color:#cde;text-decoration:none;font-size:13px;transition:.2s}
+  .community .socials-row a:hover{border-color:#ff6b35;color:#fff}
+
   footer{margin-top:26px;padding-top:18px;border-top:1px solid #2a2a3a;text-align:center}
-  footer .f-title{font-size:13px;color:#888;margin-bottom:10px}
+  footer .f-title{font-size:13px;color:#b8c5d9;margin-bottom:10px}
   .socials{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
   .socials a{display:flex;align-items:center;gap:6px;background:#16213e;border:1px solid #333;border-radius:10px;padding:8px 14px;color:#cde;text-decoration:none;font-size:14px;transition:.2s}
   .socials a:hover{border-color:#ff6b35;color:#fff;transform:translateY(-2px)}
@@ -85,72 +101,120 @@
   .mod-toggle{background:#0f3460;color:#cde;border:1px solid #2a4a7a;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;transition:.2s}
   .mod-toggle:hover{border-color:#ff6b35;color:#fff}
   .mod-toggle.on{background:#4ecca3;color:#08241c;border-color:#4ecca3;font-weight:bold}
+
+  @media (max-width:480px){
+    .thumb{width:56px;height:42px}
+    .map-card{padding:8px 10px;gap:10px}
+    .map-tag{display:none}
+    .map-name{font-size:14px}
+    .map-meta{font-size:11px}
+  }
+  @media (max-width:390px){
+    .v-top{padding:10px 12px;gap:8px}
+    .v-top h2{font-size:1em}
+    .v-actions{width:100%;justify-content:flex-start}
+    .btn{padding:8px 12px;font-size:13px}
+    .social-mini{order:3;margin-right:0;margin-top:6px}
+  }
+  @media (max-width:360px){
+    .map-card{flex-wrap:wrap}
+    .map-tag{margin-left:0;margin-top:6px}
+    .map-meta{order:3;width:100%;margin-top:4px}
+  }
+  @media (max-width:320px){
+    .thumb{width:48px;height:36px}
+    .map-name{font-size:13px}
+    .v-top{flex-direction:column;align-items:flex-start}
+    .v-actions{margin-left:0}
+  }
 </style>
 </head>
 <body>
 
   <div class="wrap" id="listScreen">
     <h1>🗺️ Карты War Thunder</h1>
-    <div class="sub">Клик по карте — откроется полноразмерная страница со скачиванием</div>
+    <div class="sub">16 карт · Просмотр и скачивание JPG</div>
+
+    <label class="search-label" for="searchInput">Поиск карты</label>
     <div class="search-box"><input type="text" id="searchInput" placeholder="Введите название карты..." autofocus></div>
+    <div class="results-info" id="resultsInfo" aria-live="polite"></div>
     <div class="results" id="results"></div>
-    <div class="info-bar" id="infoBar"></div>
 
     <footer>
       <div class="f-title">Связь с автором · <span id="authorName"></span></div>
       <div class="socials" id="socialsFooter"></div>
-      <button class="mod-toggle" id="modToggle" onclick="toggleMod()">🔒 Модерация</button>
+      <button class="mod-toggle" id="modToggle" onclick="toggleMod()" aria-pressed="false">🔒 Модерация</button>
     </footer>
   </div>
 
-  <div id="viewer">
+  <div id="viewer" role="dialog" aria-modal="true" aria-label="Просмотр карты">
     <div class="v-top">
-      <div class="map-num" id="vNum"></div>
       <h2 id="vName"></h2>
       <div class="map-tag" id="vTag"></div>
       <div class="v-actions">
         <div class="social-mini" id="socialsMini"></div>
+        <button class="btn btn-ghost" id="vFullscreen" aria-label="Открыть в полном размере в новой вкладке">🔍 На весь экран</button>
         <a class="btn btn-dl" id="vDownload" download>⬇ Скачать</a>
-        <button class="btn btn-back" onclick="goBack()">← Назад</button>
+        <button class="btn btn-ghost" id="vCopyLink" aria-label="Скопировать ссылку на карту">🔗 Копировать</button>
+        <button class="btn btn-back" onclick="goBack()">← Все карты</button>
       </div>
     </div>
     <div class="v-body">
       <div class="img-wrap" id="vImg"></div>
-      <div class="img-hint">🔍 Клик по картинке — открыть в полном размере</div>
+      <div class="img-actions" id="imgActions"></div>
+      <div class="img-hint">🔍 Клик по картинке — открыть в полном размере (новая вкладка)</div>
       <div class="vote-row" id="vVote"></div>
       <div class="comments">
-        <h3>
-          <span>💬 Комментарии</span>
-          <span class="mod-tools" id="modTools"></span>
-        </h3>
+        <h3><span>💬 Заметки</span><span class="mod-tools" id="modTools"></span></h3>
+        <div class="c-hint">Сохраняются для всех посетителей. Будьте вежливы.</div>
         <div id="cList"></div>
         <div class="c-form">
-          <input type="text" id="cName" placeholder="Ваше имя" maxlength="30">
+          <label for="cName">Имя (необязательно)</label>
+          <input type="text" id="cName" placeholder="Аноним" maxlength="30">
+          <label for="cText">Комментарий</label>
           <textarea id="cText" placeholder="Что думаете о карте? Тактика, плюсы, минусы..." maxlength="500" rows="3"></textarea>
           <button onclick="addComment()">Отправить</button>
         </div>
       </div>
+      <div class="community">
+        <h4>🌐 Сообщество</h4>
+        <div class="socials-row" id="communitySocials"></div>
+      </div>
     </div>
   </div>
 
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
 <script>
   /* ============================================================
-     ⚙️  НАСТРОЙКИ — ЗАМЕНИ ПЕРЕД ПУБЛИКАЦИЕЙ
+     ⚙️  НАСТРОЙКИ
      ============================================================ */
-  const AUTHOR = 'Твой Ник';
-
-  // Пароль модератора (поменяй на свой). Хранится как SHA-256 хэш —
-  // сам пароль в коде не виден. По умолчанию: admin123
-  const MOD_PASSWORD = 'admin123';
+  const AUTHOR = 'Hummel';
+  const MOD_PASSWORD = 'klim123';
 
   const socials = [
-    { name:'Telegram', url:'#',  icon:'✈️' },
-    { name:'YouTube',  url:'#',  icon:'📺' },
-    { name:'Discord',  url:'#',  icon:'💬' },
-    { name:'Twitch',   url:'#',  icon:'🎮' },
+    { name:'Telegram', url:'https://t.me/kruskaWt',  icon:'✈️' },
+    { name:'YouTube',  url:'https://www.youtube.com/@krushka_WT',  icon:'📺' },
+    { name:'Discord',  url:'https://discord.gg/hX3wxq9waD',  icon:'💬' },
+    { name:'Twitch',   url:'https://www.twitch.tv/krushkawt',  icon:'🎮' },
   ];
   const EXT = 'jpg';
-  /* ============================================================ */
+
+  // ✅ ИСПРАВЛЕНО: убрана лишняя }; и measurementId (требует Analytics SDK)
+  const firebaseConfig = {
+    apiKey: "AIzaSyAbz5T-ANrG4K7529XJgXZ-YLwf2omXToE",
+    authDomain: "wtmaps-359cb.firebaseapp.com",
+    databaseURL: "https://wtmaps-359cb-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "wtmaps-359cb",
+    storageBucket: "wtmaps-359cb.firebasestorage.app",
+    messagingSenderId: "1052063434967",
+    appId: "1:1052063434967:web:4f12b122d08ddecc968892"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
 
   const maps = [
     { id:1,  name:"Испытательный полигон — 2271", tag:"Танки/Авиа" },
@@ -166,28 +230,65 @@
     { id:11, name:"Пески Синая",                  tag:"Танки" },
     { id:12, name:"Пески Синая #2",               tag:"Танки" },
     { id:13, name:"Ледяной перевал",              tag:"Танки/Авиа" },
-    { id:14, name:"Евпропейская провинция",                     tag:"Танки/Авиа" },
-    { id:15, name:"Финляндия",                     tag:"Танки" },
-    { id:16, name:"Джунгли",                     tag:"Танки/Авиа" },
+    { id:14, name:"Европейская провинция",        tag:"Танки/Авиа" },
+    { id:15, name:"Финляндия",                    tag:"Танки" },
+    { id:16, name:"Джунгли",                      tag:"Танки/Авиа" },
   ];
 
   const slug = s => s.toLowerCase().replace(/[^a-zа-я0-9]+/gi,'_').replace(/^_|_$/g,'');
   maps.forEach(m => { m.src = `map${m.id}.${EXT}`; m.file = `${slug(m.name)}.${EXT}`; });
 
-  /* ---------- Хранилище ---------- */
-  const LS = (() => {
-    try { localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return localStorage; }
-    catch(e){ const m={}; return { getItem:k=>m[k]??null, setItem:(k,v)=>m[k]=v }; }
-  })();
-  const load = (key, def) => { try { return JSON.parse(LS.getItem(key)) ?? def; } catch { return def; } };
-  const save = (key, val) => { try { LS.setItem(key, JSON.stringify(val)); } catch {} };
+  function getUserId(){
+    let uid = localStorage.getItem('wt_uid');
+    if(!uid){ uid = 'u_' + Math.random().toString(36).substr(2,9) + Date.now().toString(36); localStorage.setItem('wt_uid', uid); }
+    return uid;
+  }
+  const USER_ID = getUserId();
 
-  let votes    = load('wt_votes',    {});
-  let myVote   = load('wt_myvote',   {});
-  let comments = load('wt_comments', {});
-  let isMod    = LS.getItem('wt_mod') === '1';   // флаг модератора
+  let fbComments = {};
+  let fbVotes    = {};
+  let myVote     = {};
+  let isMod      = localStorage.getItem('wt_mod') === '1';
+  let savedScroll = 0;
 
-  /* ---------- SHA-256 хэш пароля ---------- */
+  db.ref('wt-comments').on('value', snap => {
+    fbComments = snap.val() || {};
+    render(input.value);
+    const mt = location.hash.match(/^#map\/(\d+)$/);
+    if(mt) renderComments(+mt[1]);
+  });
+  db.ref('wt-votes').on('value', snap => {
+    fbVotes = snap.val() || {};
+    render(input.value);
+    const mt = location.hash.match(/^#map\/(\d+)$/);
+    if(mt) renderVote(+mt[1]);
+  });
+  db.ref('wt-myvotes/' + USER_ID).on('value', snap => {
+    myVote = snap.val() || {};
+    const mt = location.hash.match(/^#map\/(\d+)$/);
+    if(mt) renderVote(+mt[1]);
+  });
+
+  const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const hl  = (t,q) => q ? t.replace(new RegExp(`(${esc(q)})`,'gi'),'<mark>$1</mark>') : t;
+  const html = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmtSize = b => { if(!b) return '?'; if(b<1024) return b+' Б'; if(b<1048576) return (b/1024).toFixed(1)+' КБ'; return (b/1048576).toFixed(2)+' МБ'; };
+
+  const getVotes = id => fbVotes[id] || {up:0,down:0};
+  const cCount   = id => { const c = fbComments[id] || {}; return Object.keys(c).length; };
+
+  const input=document.getElementById('searchInput'),
+        results=document.getElementById('results'),
+        resultsInfo=document.getElementById('resultsInfo'),
+        listScreen=document.getElementById('listScreen'),
+        viewer=document.getElementById('viewer');
+
+  document.getElementById('authorName').textContent = AUTHOR;
+  const socialHTML = socials.map(s => `<a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name} (откроется в новой вкладке)"><span class="ico">${s.icon}</span>${s.name}</a>`).join('');
+  document.getElementById('socialsFooter').innerHTML = socialHTML;
+  document.getElementById('socialsMini').innerHTML = socials.map(s => `<a href="${s.url}" target="_blank" rel="noopener" title="${s.name} (новая вкладка)" aria-label="${s.name}">${s.icon}</a>`).join('');
+  document.getElementById('communitySocials').innerHTML = socials.map(s => `<a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name} (новая вкладка)"><span>${s.icon}</span>${s.name}</a>`).join('');
+
   async function sha256(text){
     const buf = new TextEncoder().encode(text);
     const hash = await crypto.subtle.digest('SHA-256', buf);
@@ -196,29 +297,10 @@
   let modHash = null;
   sha256(MOD_PASSWORD).then(h => modHash = h);
 
-  const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  const hl  = (t,q) => q ? t.replace(new RegExp(`(${esc(q)})`,'gi'),'<mark>$1</mark>') : t;
-  const html = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-  const getVotes = id => votes[id] || {up:0,down:0};
-  const cCount   = id => (comments[id]||[]).length;
-
-  const input=document.getElementById('searchInput'),
-        results=document.getElementById('results'),
-        infoBar=document.getElementById('infoBar'),
-        listScreen=document.getElementById('listScreen'),
-        viewer=document.getElementById('viewer');
-
-  document.getElementById('authorName').textContent = AUTHOR;
-  document.getElementById('socialsFooter').innerHTML = socials.map(s =>
-    `<a href="${s.url}" target="_blank" rel="noopener"><span class="ico">${s.icon}</span>${s.name}</a>`).join('');
-  document.getElementById('socialsMini').innerHTML = socials.map(s =>
-    `<a href="${s.url}" target="_blank" rel="noopener" title="${s.name}">${s.icon}</a>`).join('');
-
-  /* ---------- Модерация ---------- */
   function updateModUI(){
     const btn = document.getElementById('modToggle');
     btn.textContent = isMod ? '🔓 Выйти из модерации' : '🔒 Модерация';
+    btn.setAttribute('aria-pressed', isMod ? 'true' : 'false');
     btn.classList.toggle('on', isMod);
     const mt = location.hash.match(/^#map\/(\d+)$/);
     if(mt) renderComments(+mt[1]);
@@ -226,7 +308,7 @@
   async function toggleMod(){
     if(isMod){
       if(confirm('Выйти из режима модерации?')){
-        isMod = false; LS.removeItem('wt_mod'); updateModUI();
+        isMod = false; localStorage.removeItem('wt_mod'); updateModUI();
       }
       return;
     }
@@ -234,66 +316,81 @@
     const pwd = prompt('Введите пароль модератора:');
     if(pwd === null) return;
     const h = await sha256(pwd);
-    if(h === modHash){
-      isMod = true; LS.setItem('wt_mod','1'); updateModUI();
-    } else {
-      alert('Неверный пароль');
-    }
-  }
-  function deleteComment(mapId, idx){
-    if(!confirm('Удалить этот комментарий?')) return;
-    if(!comments[mapId]) return;
-    comments[mapId].splice(idx,1);
-    save('wt_comments', comments);
-    renderComments(mapId); render(input.value);
-  }
-  function deleteAllComments(mapId){
-    const n = cCount(mapId);
-    if(!n) return;
-    if(!confirm(`Удалить ВСЕ ${n} комментариев этой карты? Это действие нельзя отменить.`)) return;
-    comments[mapId] = [];
-    save('wt_comments', comments);
-    renderComments(mapId); render(input.value);
+    if(h === modHash){ isMod = true; localStorage.setItem('wt_mod','1'); updateModUI(); }
+    else { alert('Неверный пароль'); }
   }
 
-  /* ---------- Список карт ---------- */
   function render(q=''){
     const query = q.toLowerCase().trim();
     const list  = maps.filter(m => m.name.toLowerCase().includes(query));
-    results.innerHTML = list.length ? list.map(m => {
-      const v = getVotes(m.id);
+    resultsInfo.textContent = `Найдено: ${list.length} из ${maps.length} карт`;
+
+    if(list.length === 0){
+      results.innerHTML = `<div class="no-results">Ничего не найдено 😕<br>Попробуйте часть названия или проверьте опечатки.</div>
+        <button class="show-all-btn" onclick="clearSearch()">Показать все ${maps.length} карт</button>`;
+      return;
+    }
+    results.innerHTML = list.map(m => {
+      const v = getVotes(m.id), c = cCount(m.id);
+      const meta = [
+        v.up ? `<span>👍 ${v.up}</span>` : '',
+        v.down ? `<span>👎 ${v.down}</span>` : '',
+        c ? `<span>💬 ${c}</span>` : ''
+      ].filter(Boolean).join('');
       return `
-      <div class="map-card" onclick="openMap(${m.id})">
-        <div class="thumb"><img src="${m.src}" alt="" loading="lazy" onerror="this.remove()"></div>
+      <a href="#map/${m.id}" class="map-card">
+        <div class="thumb"><img src="${m.src}" alt="Схема карты ${html(m.name)}" loading="lazy" onerror="this.remove()"></div>
         <div class="map-info">
           <div class="map-name">${hl(m.name, query)}</div>
-          <div class="map-meta">
-            <span>👍 ${v.up}</span><span>👎 ${v.down}</span><span>💬 ${cCount(m.id)}</span>
-          </div>
+          <div class="map-meta">${meta || '<span>—</span>'}</div>
         </div>
         <div class="map-tag">${m.tag}</div>
-      </div>`;
-    }).join('') : '<div class="no-results">Ничего не найдено 😕</div>';
-    infoBar.textContent = `Найдено: ${list.length} из ${maps.length} карт`;
+      </a>`;
+    }).join('');
   }
 
-  function openMap(id){ location.hash = '#map/' + id; }
-  function goBack(){ if(location.hash) location.hash=''; else showList(); }
-  function showList(){ viewer.classList.remove('open'); listScreen.style.display=''; window.scrollTo(0,0); }
+  function clearSearch(){ input.value=''; render(''); input.focus(); }
 
-  function showViewer(id){
+  function openMap(id){
+    savedScroll = window.scrollY;
+    location.hash = '#map/' + id;
+  }
+  function goBack(){ if(location.hash) location.hash=''; else showList(); }
+  function showList(){
+    viewer.classList.remove('open');
+    listScreen.style.display='';
+    window.scrollTo(0, savedScroll || 0);
+  }
+
+  async function getFileSize(src){
+    try {
+      const r = await fetch(src, {method:'HEAD'});
+      return r.headers.get('content-length');
+    } catch { return null; }
+  }
+
+  async function showViewer(id){
     const m = maps.find(x => x.id === id);
     if(!m){ location.hash=''; return; }
-    document.getElementById('vNum').textContent  = m.id;
     document.getElementById('vName').textContent = m.name;
     document.getElementById('vTag').textContent  = m.tag;
+
     const dl = document.getElementById('vDownload');
     dl.href = m.src; dl.setAttribute('download', m.file);
+
     document.getElementById('vImg').innerHTML =
-      `<a href="${m.src}" target="_blank" rel="noopener" title="Открыть в полном размере">
-         <img src="${m.src}" alt="${m.name}"
+      `<a href="${m.src}" target="_blank" rel="noopener" aria-label="Открыть ${html(m.name)} в полном размере (новая вкладка)">
+         <img src="${m.src}" alt="Схема карты ${html(m.name)}"
            onerror="this.outerHTML='<div class=v-empty>Файл не найден: <b>${m.src}</b></div>'">
        </a>`;
+
+    const size = await getFileSize(m.src);
+    const sizeText = size ? ` · ${fmtSize(size)}` : '';
+    document.getElementById('vDownload').innerHTML = `⬇ Скачать JPG${sizeText}`;
+
+    document.getElementById('vFullscreen').onclick = () => window.open(m.src, '_blank', 'noopener');
+    document.getElementById('vCopyLink').onclick = copyLink;
+
     renderVote(id);
     renderComments(id);
     listScreen.style.display='none';
@@ -301,40 +398,60 @@
     window.scrollTo(0,0);
   }
 
+  async function copyLink(){
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      const btn = document.getElementById('vCopyLink');
+      const old = btn.innerHTML;
+      btn.innerHTML = '✅ Скопировано';
+      setTimeout(() => btn.innerHTML = old, 1500);
+    } catch {
+      prompt('Скопируйте ссылку:', url);
+    }
+  }
+
   function renderVote(id){
     const v = getVotes(id), cur = myVote[id];
     document.getElementById('vVote').innerHTML = `
-      <button class="vote-btn up ${cur==='up'?'active':''}" onclick="toggleVote(${id},'up')">👍 <b>${v.up}</b></button>
-      <button class="vote-btn down ${cur==='down'?'active':''}" onclick="toggleVote(${id},'down')">👎 <b>${v.down}</b></button>
+      <button class="vote-btn up ${cur==='up'?'active':''}" onclick="toggleVote(${id},'up')" aria-pressed="${cur==='up'}" aria-label="Нравится, голосов: ${v.up}">👍 <b>${v.up}</b></button>
+      <button class="vote-btn down ${cur==='down'?'active':''}" onclick="toggleVote(${id},'down')" aria-pressed="${cur==='down'}" aria-label="Не нравится, голосов: ${v.down}">👎 <b>${v.down}</b></button>
       <span class="vote-score">${v.up+v.down} голос(ов)</span>`;
   }
   function toggleVote(id, type){
-    if(!votes[id]) votes[id] = {up:0,down:0};
     const cur = myVote[id];
-    if(cur === type){ votes[id][type]--; myVote[id] = null; }
-    else { if(cur) votes[id][cur]--; votes[id][type]++; myVote[id] = type; }
-    if(votes[id].up<0) votes[id].up=0; if(votes[id].down<0) votes[id].down=0;
-    save('wt_votes',votes); save('wt_myvote',myVote);
-    renderVote(id); render(input.value);
+    const update = {};
+    if(cur === type){
+      update[`wt-votes/${id}/${type}`] = firebase.database.ServerValue.increment(-1);
+      update[`wt-myvotes/${USER_ID}/${id}`] = null;
+    } else {
+      if(cur) update[`wt-votes/${id}/${cur}`] = firebase.database.ServerValue.increment(-1);
+      update[`wt-votes/${id}/${type}`] = firebase.database.ServerValue.increment(1);
+      update[`wt-myvotes/${USER_ID}/${id}`] = type;
+    }
+    db.ref().update(update);
   }
 
   function renderComments(id){
-    const list = comments[id] || [];
+    const raw = fbComments[id] || {};
+    const list = Object.entries(raw).map(([cid, c]) => ({cid, ...c}));
+    list.sort((a,b) => (b.timestamp||0) - (a.timestamp||0));
+
     const tools = document.getElementById('modTools');
     tools.innerHTML = isMod && list.length
       ? `<button class="mod-btn" onclick="deleteAllComments(${id})">🗑 Удалить все (${list.length})</button>`
       : '';
 
     document.getElementById('cList').innerHTML = list.length
-      ? list.map((c, idx) => `
+      ? list.map(c => `
         <div class="comment">
           <div class="c-body">
             <div class="c-head"><span class="c-author">${html(c.name)}</span><span class="c-date">${c.date}</span></div>
             <div class="c-text">${html(c.text)}</div>
           </div>
-          ${isMod ? `<button class="c-del" onclick="deleteComment(${id},${idx})" title="Удалить комментарий">🗑</button>` : ''}
+          ${isMod ? `<button class="c-del" onclick="deleteComment(${id},'${c.cid}')" title="Удалить комментарий" aria-label="Удалить комментарий от ${html(c.name)}">🗑</button>` : ''}
         </div>`).join('')
-      : '<div class="c-empty">Пока нет комментариев — будь первым! ✍️</div>';
+      : '<div class="c-empty">Пока нет заметок — оставьте первую! ✍️</div>';
   }
 
   function addComment(){
@@ -344,14 +461,31 @@
     const name = nameEl.value.trim() || 'Аноним';
     const text = textEl.value.trim();
     if(!text){ textEl.focus(); return; }
-    if(!comments[id]) comments[id] = [];
-    comments[id].push({ name, text, date: new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) });
-    save('wt_comments', comments);
+    const cid = 'c_' + Date.now().toString(36) + Math.random().toString(36).substr(2,5);
+    const now = Date.now();
+    db.ref(`wt-comments/${id}/${cid}`).set({
+      name, text,
+      date: new Date(now).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),
+      timestamp: now
+    });
     nameEl.value=''; textEl.value='';
-    renderComments(id); render(input.value);
   }
 
-  function route(){ const mt=location.hash.match(/^#map\/(\d+)$/); mt?showViewer(+mt[1]):showList(); }
+  function deleteComment(mapId, cid){
+    if(!confirm('Удалить этот комментарий?')) return;
+    db.ref(`wt-comments/${mapId}/${cid}`).remove();
+  }
+  function deleteAllComments(mapId){
+    const n = cCount(mapId);
+    if(!n) return;
+    if(!confirm(`Удалить ВСЕ ${n} комментариев этой карты? Это действие нельзя отменить.`)) return;
+    db.ref(`wt-comments/${mapId}`).remove();
+  }
+
+  function route(){
+    const mt = location.hash.match(/^#map\/(\d+)$/);
+    mt ? showViewer(+mt[1]) : showList();
+  }
   window.addEventListener('hashchange', route);
   document.addEventListener('keydown', e => { if(e.key==='Escape') goBack(); });
   input.addEventListener('input', e => render(e.target.value));
